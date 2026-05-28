@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-
 import { Button } from "./ui/Button";
 import {
   FiGlobe,
@@ -50,13 +49,35 @@ const ServicesSection = () => {
   ];
 
   return (
-    <section className="bg-[#f9f5f0] py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-7xl mx-auto">
+    <section
+      className="relative py-24 px-6 md:px-12 lg:px-24 overflow-hidden"
+      style={{
+        background: "linear-gradient(135deg, #fdf9f3 0%, #f0e6d0 50%, #faf7f2 100%)",
+      }}
+    >
+      {/* Decorative ambient blobs for glassmorphic effect */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 w-80 h-80 rounded-full opacity-35"
+        style={{ background: "radial-gradient(circle, #e8c87a 0%, transparent 70%)", filter: "blur(55px)", transform: "translate(-25%, -25%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-25"
+        style={{ background: "radial-gradient(circle, #d4a373 0%, transparent 70%)", filter: "blur(65px)", transform: "translate(25%, 25%)" }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 w-72 h-72 rounded-full opacity-20"
+        style={{ background: "radial-gradient(circle, #c9a46a 0%, transparent 70%)", filter: "blur(50px)", transform: "translate(-50%, -50%)" }}
+      />
+
+      <div className="max-w-7xl mx-auto relative">
         {/* Headline */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
@@ -69,15 +90,16 @@ const ServicesSection = () => {
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
               viewport={{ once: true }}
-              className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-8 border-l-4 border-[#876e4B]"
+              className="glass-card rounded-xl p-8 border-l-4 border-[#876e4B]"
+              style={{ willChange: "transform" }}
             >
               <div className="flex items-start gap-5 mb-4">
                 <div className="flex-shrink-0">{service.icon}</div>
@@ -96,7 +118,7 @@ const ServicesSection = () => {
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
+          transition={{ delay: 0.3, duration: 0.7 }}
           viewport={{ once: true }}
           className="mt-20 text-center"
         >

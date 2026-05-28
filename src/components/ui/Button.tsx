@@ -9,13 +9,15 @@ export const Button = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           className="
-                  bg-[#dccab7] text-[#a2937d]
-                  px-8 py-2
-                  rounded-2xl font-normal text-lg md:text-md
-                  transition-colors duration-300
-                  shadow-lg hover:shadow-xl
-                  font-playfair
-                "
+            btn-gold-shimmer
+            px-8 py-2.5
+            rounded-2xl font-semibold text-lg md:text-base
+            shadow-lg hover:shadow-xl
+            font-playfair
+            border-none outline-none
+            transition-shadow duration-300
+          "
+          style={{ willChange: "transform" }}
         >
           Start your trade Journey
         </motion.button>

@@ -1,33 +1,51 @@
 import { motion } from "framer-motion";
 import { Button } from "./ui/Button";
+import TradeAtmosphere from "./TradeAtmosphere";
 
 const HeroSection = () => {
   return (
-    <div
-      className="
-        relative w-full min-h-screen bg-cover md:bg-[position:50%_0%] flex items-center justify-center
-        py-16 sm:py-20 md:py-0
-        bg-[url('/images/HeroMobil2.webp')]
-        sm:bg-[url('/images/HeroTab.png')]
-        lg:bg-[url('/images/HeroDesk.png')]
-        bg-center
-      "
-    > 
-      <div className="absolute inset-0 bg-black/30 z-0" />
+    <div className="relative w-full min-h-screen overflow-hidden flex items-center justify-center py-16 sm:py-20 md:py-0">
+      {/* Background layer — Ken Burns animated */}
+      <div
+        aria-hidden="true"
+        className="
+          absolute inset-0
+          hero-ken-burns
+          bg-cover bg-center
+          bg-[url('/images/HeroMobil2.webp')]
+          sm:bg-[url('/images/HeroTab.png')]
+          lg:bg-[url('/images/HeroDesk.png')]
+        "
+        style={{ zIndex: 0 }}
+      />
 
-      <div className="relative z-10 flex flex-col items-center px-6 sm:px-8 md:px-10  sm:mt-16 md:mt-20 text-center">
+      {/* Warm dark overlay */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-black/35"
+        style={{ zIndex: 1 }}
+      />
+
+      {/* Warm particle atmosphere */}
+      <TradeAtmosphere />
+
+      {/* Hero content */}
+      <div
+        className="relative flex flex-col items-center px-6 sm:px-8 md:px-10 sm:mt-16 md:mt-20 text-center"
+        style={{ zIndex: 3 }}
+      >
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
           className="w-full"
         >
           <h1
             className="
-    font-libre text-slate-100
-    text-[28px] sm:text-[36px] md:text-[44px]
-    font-bold leading-tight tracking-tight mb-6
-  "
+              font-libre text-slate-100
+              text-[28px] sm:text-[36px] md:text-[44px]
+              font-bold leading-tight tracking-tight mb-6
+            "
           >
             <span className="block">
               Where Global{" "}
@@ -35,15 +53,14 @@ const HeroSection = () => {
             </span>
             <span className="block">
               and{" "}
-              <span className="text-[#fef5d5] font-extrabold">
-                Opportunities
-              </span>{" "}
+              <span className="text-[#fef5d5] font-extrabold">Opportunities</span>{" "}
               Meet
             </span>
             <span className="block mt-2 text-slate-200">
               African Excellence
             </span>
           </h1>
+
           <p
             className="
               text-[#fef5d5]/90

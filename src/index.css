@@ -36,3 +36,113 @@
     background-position: center !important;
   }
 }
+
+/* ========================================================
+   CINEMATIC ENHANCEMENTS
+   ======================================================== */
+
+/* --- Ken Burns hero background pan + zoom --- */
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translate(0,       0);      }
+  25%  { transform: scale(1.06) translate(-1.2%, -0.7%);    }
+  55%  { transform: scale(1.08) translate(1.1%,   0.5%);    }
+  80%  { transform: scale(1.05) translate(0.4%,  -0.9%);    }
+  100% { transform: scale(1)    translate(0,       0);      }
+}
+
+.hero-ken-burns {
+  animation: kenBurns 28s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* --- Gold shimmer button --- */
+@keyframes goldShimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.btn-gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #c9a46a 0%,
+    #ddc591 25%,
+    #f7eecc 48%,
+    #f0e0a0 52%,
+    #ddc591 75%,
+    #c9a46a 100%
+  );
+  background-size: 220% auto;
+  animation: goldShimmer 3s linear infinite;
+  will-change: background-position;
+  color: #3a2a1d !important;
+}
+
+/* --- SVG trade-route path draw-on --- */
+@keyframes dashDraw {
+  from { stroke-dashoffset: 2000; }
+  to   { stroke-dashoffset: 0;    }
+}
+
+.trade-path-draw {
+  animation: dashDraw 3.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: stroke-dashoffset;
+}
+.trade-path-draw-slow {
+  animation: dashDraw 5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: 0.6s;
+  stroke-dashoffset: 2000;
+  will-change: stroke-dashoffset;
+}
+
+/* --- Glowing node pulse --- */
+@keyframes nodePulse {
+  0%, 100% { opacity: 1;   r: 5; }
+  50%       { opacity: 0.4; r: 8; }
+}
+.node-pulse {
+  animation: nodePulse 2.4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* --- Glassmorphic card (bright / warm edition) --- */
+.glass-card {
+  background-color: rgba(255, 252, 246, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 4px 28px rgba(212, 163, 115, 0.16),
+    0 1px 4px  rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+  will-change: transform, box-shadow;
+}
+
+.glass-card:hover {
+  box-shadow:
+    0 10px 40px rgba(212, 163, 115, 0.26),
+    0 2px  8px  rgba(0, 0, 0, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* --- Cinematic section fade-in-up (IntersectionObserver fallback) --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cinematic-reveal {
+  animation: fadeInUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.cinematic-reveal-delay-1 { animation-delay: 0.12s; }
+.cinematic-reveal-delay-2 { animation-delay: 0.24s; }
+.cinematic-reveal-delay-3 { animation-delay: 0.36s; }
+.cinematic-reveal-delay-4 { animation-delay: 0.48s; }
